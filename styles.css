@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+:root { --ink:#17233b; --cream:#fff9e8; --gold:#f5c242; --red:#ed5d66; --blue:#69b8ff; }
+html, body { height:100%; margin:0; overflow:hidden; background:#121a2b; color:var(--ink); font-family:"Trebuchet MS",Verdana,sans-serif; touch-action:none; }
+button { font:inherit; cursor:pointer; }
+#game { width:min(100vw,960px); height:min(100vh,640px); min-height:420px; margin:auto; position:relative; background:var(--cream); border:6px solid #31466b; overflow:hidden; box-shadow:0 12px 40px #0008; }
+.topbar { height:54px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:#31466b; color:white; position:relative; z-index:20; }
+.brand { font-weight:900; letter-spacing:2px; color:#ffe37e; margin-right:15px; }
+.icon-btn { border:0; background:#ffffff18; color:inherit; width:38px; height:38px; border-radius:8px; font-size:24px; }
+.screen { display:none; position:absolute; inset:54px 0 0; }
+.screen.active { display:block; }
+#starterScreen { background:linear-gradient(150deg,#7fd6d2,#b8edb3 45%,#f7df8e); padding:24px; }
+.title-card { text-align:center; }
+.title-card h1 { margin:8px 0 4px; font-size:clamp(26px,5vw,44px); }
+.title-card p { margin:0; }
+.starter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:760px; margin:25px auto; }
+.starter-card { border:4px solid #31466b; border-radius:16px; background:#fffaf0; padding:10px; text-align:center; box-shadow:0 7px 0 #31466b55; }
+.starter-card canvas { width:min(150px,22vw); image-rendering:pixelated; }
+.starter-card h3 { margin:2px; } .starter-card button { width:100%; border:0; border-radius:8px; background:#31466b; color:white; padding:10px; font-weight:bold; }
+#world { width:100%; height:100%; image-rendering:pixelated; display:block; }
+#questPanel { position:absolute; left:12px; top:12px; max-width:220px; background:#fffdeadd; border:3px solid #31466b; border-radius:8px; padding:8px 10px; display:grid; }
+.dpad { position:absolute; left:18px; bottom:18px; width:132px; height:132px; display:grid; grid-template:repeat(3,44px)/repeat(3,44px); }
+.dpad button,.action-btn { border:3px solid #31466b88; border-radius:50%; background:#fffdeed9; color:#31466b; font-size:18px; box-shadow:0 4px 0 #31466b88; }
+.dpad .up { grid-area:1/2 } .dpad .left { grid-area:2/1 } .dpad .down { grid-area:3/2 } .dpad .right { grid-area:2/3 }
+.action-btn { position:absolute; right:24px; bottom:38px; width:72px; height:72px; font-size:30px; font-weight:bold; }
+#battleToast { display:none; position:absolute; left:50%; top:12px; transform:translateX(-50%); background:#17233bdd; color:white; padding:8px 14px; border-radius:20px; }
+#battlefield { height:68%; position:relative; background:linear-gradient(#98d9ff 0 58%,#72bf72 58%); overflow:hidden; }
+#battlefield canvas { position:absolute; width:160px; height:160px; image-rendering:pixelated; }
+#enemyArt { right:8%; top:8%; } #playerArt { left:9%; bottom:2%; }
+.combatant-panel { position:absolute; width:210px; background:#fffdf3; border:4px solid #31466b; border-radius:10px; padding:8px 10px; z-index:2; }
+.enemy-panel { right:4%; top:9%; } .player-panel { left:4%; bottom:7%; }
+.hp { height:12px; background:#ddd; border:2px solid #31466b; margin-top:5px; } .hp span { display:block; height:100%; background:#58c45a; transition:.3s; }
+#battleLog { height:32%; border-top:5px solid #31466b; background:#fff9e8; padding:10px 14px; overflow:auto; font-weight:bold; }
+.battle-actions { position:absolute; right:10px; bottom:10px; width:min(420px,55%); display:grid; grid-template-columns:repeat(2,1fr); gap:7px; }
+.battle-actions button { min-height:48px; border:3px solid #31466b; border-radius:8px; background:#fff; font-weight:bold; }
+.modal { position:absolute; inset:54px 0 0; z-index:30; background:#17233b88; display:flex; align-items:center; justify-content:center; padding:20px; }
+.modal.hidden { display:none; } .modal-card { width:min(700px,94%); max-height:90%; overflow:auto; background:#fff9e8; border:5px solid #31466b; border-radius:12px; padding:14px; }
+.modal-head { display:flex; justify-content:space-between; align-items:center; } .modal-head h2 { margin:0; }
+.menu-grid,.shop-grid,.team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.menu-grid button,.shop-grid button,.team-grid button { border:3px solid #31466b; background:white; border-radius:9px; padding:10px; font-weight:bold; }
+.mon-card { text-align:center; } .mon-card canvas { width:100px; height:100px; image-rendering:pixelated; }
+.type { display:inline-block; border-radius:20px; padding:2px 7px; color:white; text-shadow:0 1px #0007; font-size:12px; }
+@media(max-height:520px),(max-width:700px){ #game{height:100vh;width:100vw;border:0}.screen{inset:54px 0 0}.starter-grid{gap:7px}.starter-card canvas{width:21vw}.topbar{height:54px}.brand{font-size:14px}.dpad{transform:scale(.78);transform-origin:left bottom}.battle-actions{width:58%}.combatant-panel{width:170px}.combatant-panel canvas{} }

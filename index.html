@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Divine Monsters</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game">
+    <header class="topbar">
+      <div><span class="brand">DIVINE MONSTERS</span><span id="areaName"></span></div>
+      <button id="menuBtn" class="icon-btn">☰</button>
+    </header>
+
+    <section id="starterScreen" class="screen active">
+      <div class="title-card">
+        <h1>Choose Your Starter</h1>
+        <p>A divine journey begins with one companion.</p>
+      </div>
+      <div id="starterChoices" class="starter-grid"></div>
+    </section>
+
+    <section id="worldScreen" class="screen">
+      <canvas id="world" width="480" height="320" aria-label="Game map"></canvas>
+      <aside id="questPanel">
+        <b>Exploration</b>
+        <span id="questText">Find monsters and trainers.</span>
+      </aside>
+      <div id="battleToast"></div>
+      <div id="dpad" class="dpad">
+        <button data-dir="up" class="up">▲</button>
+        <button data-dir="left" class="left">◀</button>
+        <button data-dir="down" class="down">▼</button>
+        <button data-dir="right" class="right">▶</button>
+      </div>
+      <button id="actionBtn" class="action-btn">A</button>
+    </section>
+
+    <section id="battleScreen" class="screen">
+      <div id="battlefield">
+        <div id="enemyPanel" class="combatant-panel enemy-panel"><div id="enemyName"></div><div class="hp"><span id="enemyHp"></span></div></div>
+        <canvas id="enemyArt" width="160" height="160"></canvas>
+        <canvas id="playerArt" width="160" height="160"></canvas>
+        <div id="playerPanel" class="combatant-panel player-panel"><div id="playerName"></div><div class="hp"><span id="playerHp"></span></div></div>
+      </div>
+      <div id="battleLog"></div>
+      <div id="battleActions" class="battle-actions"></div>
+    </section>
+
+    <section id="modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-btn">×</button></div>
+        <div id="modalBody"></div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
